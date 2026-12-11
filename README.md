@@ -118,3 +118,6 @@ Made by **Hamsi Buglama**.
 
 The Long Dark is a game by Hinterland Studio. This is an unofficial fan mod, not affiliated with or endorsed by
 Hinterland.
+
+## If you'd like to support me and my mods:
+### https://buymeacoffee.com/karsontr13
