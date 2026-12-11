@@ -1,4 +1,4 @@
-![Seamless Outdoors cover image](https://raw.githubusercontent.com/karsontr13/TLD-Seamless-Outdoors/main/CoverImage.png?v=2)
+![Seamless Outdoors cover image](https://github.com/karsontr13/TLD-Seamless-Outdoors/blob/7e8af2bfd32d2c1cb71c266383b0740ea607125f/CoverImage.png)
 
 # Seamless Outdoors
 
