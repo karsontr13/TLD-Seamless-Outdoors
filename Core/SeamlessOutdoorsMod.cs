@@ -4,7 +4,7 @@ using MelonLoader;
 using System;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(SeamlessOutdoors.SeamlessOutdoorsMod), "Seamless Outdoors", "0.2.0", "Hamsi Buglama")]
+[assembly: MelonInfo(typeof(SeamlessOutdoors.SeamlessOutdoorsMod), "Seamless Outdoors", "1.0.0", "Hamsi Buglama")]
 // Early, so the items file is in the Mods folder before ModComponent looks there.
 [assembly: MelonPriority(-100)]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
