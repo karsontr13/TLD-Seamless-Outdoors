@@ -14,7 +14,6 @@ tracks of whoever walks through it, and changes how you survive.
 - Melts in sunny weather, faster when it is warmer and slower in high country
 - Campfires and other fires thaw the snow around them
 - You and the animals leave trails in it
-- Dig by hand (hold **G**)
 
 ### Seasons
 Winter moves through four stages, 30 days each by default.
