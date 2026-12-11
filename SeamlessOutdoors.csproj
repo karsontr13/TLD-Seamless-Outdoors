@@ -1,0 +1,135 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>SeamlessOutdoors</AssemblyName>
+    <!-- No debug file: its path inside the dll would carry the folder names of the build machine. -->
+    <DebugType>none</DebugType>
+    <RootNamespace>SeamlessOutdoors</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <TheLongDarkPath Condition="'$(TheLongDarkPath)' == ''">D:\SteamLibrary\steamapps\common\TheLongDark</TheLongDarkPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="caps.bin" LogicalName="caps.bin" />
+    <EmbeddedResource Include="shovel_pose.txt" LogicalName="shovel_pose.txt" />
+    <EmbeddedResource Include="items\SeamlessOutdoorsItems.modcomponent" LogicalName="SeamlessOutdoorsItems.modcomponent" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="MelonLoader"><HintPath>$(TheLongDarkPath)\MelonLoader\net6\MelonLoader.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(TheLongDarkPath)\MelonLoader\net6\0Harmony.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(TheLongDarkPath)\MelonLoader\net6\Il2CppInterop.Runtime.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Il2CppInterop.Common"><HintPath>$(TheLongDarkPath)\MelonLoader\net6\Il2CppInterop.Common.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(TheLongDarkPath)\MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(TheLongDarkPath)\MelonLoader\Il2CppAssemblies\Il2Cppmscorlib.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(TheLongDarkPath)\MelonLoader\Il2CppAssemblies\UnityEngine.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="ModSettings"><HintPath>$(TheLongDarkPath)\Mods\ModSettings.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(TheLongDarkPath)/MelonLoader/Il2CppAssemblies/UnityEngine.AnimationModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(TheLongDarkPath)\MelonLoader\Il2CppAssemblies\UnityEngine.CoreModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(TheLongDarkPath)\MelonLoader\Il2CppAssemblies\UnityEngine.PhysicsModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.TerrainModule"><HintPath>$(TheLongDarkPath)\MelonLoader\Il2CppAssemblies\UnityEngine.TerrainModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Unity.Mathematics"><HintPath>$(TheLongDarkPath)\MelonLoader\Il2CppAssemblies\Unity.Mathematics.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(TheLongDarkPath)\MelonLoader\Il2CppAssemblies\UnityEngine.InputLegacyModule.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+  <Target Name="CopyToMods" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TheLongDarkPath)\Mods" />
+  </Target>
+  <ItemGroup>
+    <Compile Include="Core\ModServices.cs" />
+    <Compile Include="Core\Surface\PlayerSnow.cs" />
+    <Compile Include="Core\Ground\GroundBuildings.cs" />
+    <Compile Include="Core\Ground\GroundTerrains.cs" />
+    <Compile Include="Core\ObjectSnow\CapClipper.cs" />
+    <Compile Include="Core\ObjectSnow\CapShaper.cs" />
+    <Compile Include="Core\ObjectSnow\CapLibrary.cs" />
+    <Compile Include="Core\ObjectSnow\DeckMesher.cs" />
+    <Compile Include="Core\ObjectSnow\DeckShape.cs" />
+    <Compile Include="Core\ObjectSnow\DeckReader.cs" />
+    <Compile Include="Core\Trails\TrailWriter.cs" />
+    <Compile Include="Core\Trails\TrailDepth.cs" />
+    <Compile Include="Core\SnowMath.cs" />
+    <Compile Include="Core\Season\SeasonCalendar.cs" />
+    <Compile Include="Core\Season\SeasonText.cs" />
+    <Compile Include="Core\Surface\TerrainDetail.cs" />
+    <Compile Include="Core\Hud\GameHud.cs" />
+    <Compile Include="Core\Hud\HudParts.cs" />
+    <Compile Include="Core\Hud\SeasonAnnouncement.cs" />
+    <Compile Include="Core\Hud\SeasonBadge.cs" />
+    <Compile Include="Core\Hud\SeasonIndicator.cs" />
+    <Compile Include="Core\Dev\SnowBench.cs" />
+    <Compile Include="Core\Dev\SnowExport.cs" />
+    <Compile Include="Core\Far\FarLayer.cs" />
+    <Compile Include="Core\Far\SnowFar.cs" />
+    <Compile Include="Core\FarLayer\FarTile.cs" />
+    <Compile Include="Core\Gameplay\SnowAnimals.cs" />
+    <Compile Include="Core\Gameplay\SnowHardship.cs" />
+    <Compile Include="Core\Ground\SnowGround.cs" />
+    <Compile Include="Core\Ground\SnowPlatform.cs" />
+    <Compile Include="Core\Ground\SnowShape.cs" />
+    <Compile Include="Core\Ground\SnowVehicles.cs" />
+    <Compile Include="Core\Items\SnowGear.cs" />
+    <Compile Include="Core\Items\SnowItems.cs" />
+    <Compile Include="Core\Items\SnowItemsFile.cs" />
+    <Compile Include="Core\Items\SnowShovel.cs" />
+    <Compile Include="Core\ObjectSnow\SnowCaps.cs" />
+    <Compile Include="Core\ObjectSnow\SnowDeck.cs" />
+    <Compile Include="Core\ObjectSnow\SnowRoofs.cs" />
+    <Compile Include="Core\ObjectSnow\SnowVanilla.cs" />
+    <Compile Include="Core\Save\SnowFineState.cs" />
+    <Compile Include="Core\Save\SnowSave.cs" />
+    <Compile Include="Core\Save\SnowState.cs" />
+    <Compile Include="Core\Season\SnowClock.cs" />
+    <Compile Include="Core\Season\SnowRegionDepth.cs" />
+    <Compile Include="Core\Season\SnowSeason.cs" />
+    <Compile Include="Core\SnowAnimals\AnimalBody.cs" />
+    <Compile Include="Core\SnowAnimals\AnimalBuild.cs" />
+    <Compile Include="Core\SnowCaps\CapPiece.cs" />
+    <Compile Include="Core\SnowCaps\ObjectCap.cs" />
+    <Compile Include="Core\SnowDeck\DeckGroup.cs" />
+    <Compile Include="Core\SnowDeck\DeckSurface.cs" />
+    <Compile Include="Core\SnowDeck\DeckTile.cs" />
+    <Compile Include="Core\SeamlessOutdoorsMod.cs" />
+    <Compile Include="Core\SnowExport\ExportMesh.cs" />
+    <Compile Include="Core\SnowFine\Trail.cs" />
+    <Compile Include="Core\SnowFine\TrailPatch.cs" />
+    <Compile Include="Core\SnowItems\SnowItemEntry.cs" />
+    <Compile Include="Core\SnowJit.cs" />
+    <Compile Include="Core\SnowRoofs\RoofPiece.cs" />
+    <Compile Include="Core\SnowSave\WriteBlock.cs" />
+    <Compile Include="Core\SnowSave\WriteFine.cs" />
+    <Compile Include="Core\SnowSave\WriteRegion.cs" />
+    <Compile Include="Core\SnowSettings.cs" />
+    <Compile Include="Core\SnowShovel\ShovelPoseStep.cs" />
+    <Compile Include="Core\SnowVanilla\HiddenInstanceRun.cs" />
+    <Compile Include="Core\SnowVanilla\PaintedMesh.cs" />
+    <Compile Include="Core\SnowVehicles\VehicleBox.cs" />
+    <Compile Include="Core\Surface\SnowChunk.cs" />
+    <Compile Include="Core\Surface\SnowMaterial.cs" />
+    <Compile Include="Core\Surface\SnowUpload.cs" />
+    <Compile Include="Core\Surface\SnowWorld.cs" />
+    <Compile Include="Core\Trails\SnowFine.cs" />
+    <Compile Include="Core\Trails\SnowshoePrints.cs" />
+    <Compile Include="Model\CellBlock.cs" />
+    <Compile Include="Model\ChunkGround.cs" />
+    <Compile Include="Model\FineBlock.cs" />
+    <Compile Include="Model\Hut.cs" />
+    <Compile Include="Model\Obstacle.cs" />
+    <Compile Include="Model\RegionState.cs" />
+    <Compile Include="Model\TerrainPiece.cs" />
+    <Compile Include="Model\TerrainSnow.cs" />
+    <Compile Include="Patches\SnowBehindLoading.cs" />
+    <Compile Include="Patches\SnowChillPatch.cs" />
+    <Compile Include="Patches\SnowHiding.cs" />
+    <Compile Include="Patches\SnowItemsSaved.cs" />
+    <Compile Include="Patches\SnowNewGame.cs" />
+    <Compile Include="Patches\SnowSaveDeleted.cs" />
+    <Compile Include="Patches\SnowSpeedPatch.cs" />
+    <Compile Include="Patches\SnowTooDeep.cs" />
+    <Compile Include="Patches\SnowWeather.cs" />
+    <Compile Include="Patches\SnowWriteOnSave.cs" />
+    <Compile Include="Patches\SnowshoesNoRunning.cs" />
+  </ItemGroup>
+</Project>
