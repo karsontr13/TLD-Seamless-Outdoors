@@ -98,22 +98,6 @@ Deep winter, default settings. Drifts can be up to 20% deeper.
 | Timberwolf Mountain | 2.00 m |
 | Ash Canyon | 2.50 m |
 
-
-## Code layout
-
-- `Core/` - the mod's entry, settings and shared arithmetic; `ModServices.cs` builds the objects that hold state.
-- `Core/<Area>/` - one folder per area
-  (Season, Save, Ground, Surface, Far, Trails, ObjectSnow, Gameplay, Items, Hud, Dev).
-- `Core/<SystemName>/` - the small types that belong to one system.
-- `Model/` - data types. `Patches/` - one Harmony patch class per file.
-- `Tests/` - game-free logic, run without the game.
-
-Rules: one type per file, named after the type; a class does one job; every new file is listed in
-`SeamlessOutdoors.csproj`; game-free logic is kept apart so `Tests/` can run it. Names are English and written out
-(only `index`/`innerIndex` and `.x .y .z` are short); comments say what the code does, in at most two lines;
-meaningful numbers are named constants; nothing is allocated every frame. Renames keep save keys,
-settings field names and resource names.
-
 ## Credits
 
 Made by **Hamsi Buglama**.
