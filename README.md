@@ -1,3 +1,5 @@
+![Seamless Outdoors cover image](https://raw.githubusercontent.com/karsontr13/TLD-Seamless-Outdoors/main/CoverImage.png?v=2)
+
 # Seamless Outdoors
 
 A snow mod for **The Long Dark**. Snow really piles up: it builds with every snowfall, melts in the sun, keeps the
