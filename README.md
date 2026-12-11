@@ -53,7 +53,7 @@ Both are made at a workbench.
 
 ## Requirements
 
-- [MelonLoader](https://github.com/LavaGang/MelonLoader) (developed with 0.7.3)
+- [MelonLoader](https://github.com/LavaGang/MelonLoader) (developed with 0.7.2)
 - **ModSettings** (required)
 - **ModComponent** and its own dependencies (for the shovel and snowshoes)
 
@@ -65,9 +65,6 @@ Both are made at a workbench.
 
 That one file is all you need. On start the mod writes its items file (`SeamlessOutdoorsItems.modcomponent`) into the
 same folder.
-
-**Uninstalling:** delete `SeamlessOutdoors.dll` and `SeamlessOutdoorsItems.modcomponent`. Remove any crafted shovel or
-snowshoes from your inventory and containers first. The folder `Mods/SeamlessOutdoorsData` holds the snow of your saves.
 
 ## Settings
 
@@ -100,20 +97,6 @@ Deep winter, default settings. Drifts can be up to 20% deeper.
 | Timberwolf Mountain | 2.00 m |
 | Ash Canyon | 2.50 m |
 
-## Building from source
-
-You need the .NET SDK (6 or newer) and a copy of the game that has been started once with MelonLoader and has
-ModSettings in `Mods`.
-
-```
-dotnet build SeamlessOutdoors.csproj -c Release -p:TheLongDarkPath="C:\path\to\TheLongDark"
-```
-
-The build copies the DLL into the game's `Mods` folder, so close the game first. Tests of the game-free logic:
-
-```
-dotnet run --project Tests
-```
 
 ## Code layout
 
