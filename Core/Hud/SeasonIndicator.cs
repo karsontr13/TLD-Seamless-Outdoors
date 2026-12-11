@@ -25,7 +25,7 @@ namespace SeamlessOutdoors
             if (mode == OFF || !ModServices.SnowClock.Running || !ModServices.GameHud.Ready()) { Hide(); return; }
             float opacity = ModServices.GameHud.ClockOpacity();
             bool withClock = opacity > LEAST_OPACITY;
-            bool alone = !withClock && mode == ALWAYS && !InterfaceManager.IsOverlayActiveImmediate();
+            bool alone = !withClock && mode == ALWAYS && ModServices.GameHud.Shown && !InterfaceManager.IsOverlayActiveImmediate();
             if (!withClock && !alone) { Hide(); return; }
 
             if (m_Root == null) Build();
@@ -44,7 +44,7 @@ namespace SeamlessOutdoors
 
         private void Build()
         {
-            m_Root = HudParts.Node("SeasonIndicator", ModServices.GameHud.Layer, 0f, 0f);
+            m_Root = HudParts.Node("SeasonIndicator", ModServices.GameHud.ClockLayer, 0f, 0f);
             m_Fade = m_Root.AddComponent<UIWidget>();
             m_Badge = new SeasonBadge(m_Root.transform, ModServices.GameHud.Atlas, 0f, 0f, BADGE_SCALE);
             Object font = ModServices.GameHud.Font;
